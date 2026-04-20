@@ -169,5 +169,15 @@
     "type": "conference",
     "best_paper": false,
     "pdf": "papers/C12.pdf"
+  },
+  {
+    "title": "Neuro-Symbolic AI in Software Engineering: An Evidence-Based State-of-the-Art Analysis",
+    "authors": "Giammaria Giordano, Fabiano Pecorelli, Fabio Palomba.",
+    "venue": "Workshop on Evaluation of Qualitative Aspects of Intelligent Software Assistants",
+    "year": "2026",
+    "type": "conference",
+    "best_paper": false,
+    "pdf": "papers/C13.pdf"
   }
+  
 ]
