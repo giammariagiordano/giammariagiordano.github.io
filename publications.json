@@ -178,6 +178,15 @@
     "type": "conference",
     "best_paper": false,
     "pdf": "papers/C13.pdf"
+  },
+  {
+    "title": "‘‘I Quit!’’: Understanding Practitioner Abrupt Disengagement through Socio-Technical Factors in Open Source Software",
+    "authors": "Wouter Mulder, Massimiliano Di Penta, Giammaria Giordano, Rick Kazman, Fabio Palomba, Valeria Pontillo, and Damian Andrew Tamburri.",
+    "venue": "Euromicro SEAA",
+    "year": "2026",
+    "type": "conference",
+    "best_paper": false,
+    "pdf": "papers/C14.pdf"
   }
   
 ]
