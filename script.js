@@ -1,5 +1,5 @@
 // Papers live in publications.json, service activities in specials.json.
-// A paper's "topic" picks its sticker color: quality, ml, fairness, human or other.
+// A paper's "topic" picks its color: quality, ml, fairness, human or other.
 const TOPICS = {
   all: 'All papers',
   quality: 'Software quality',
@@ -83,13 +83,13 @@ async function loadPublications() {
       list.append(el('section', { className: 'year' },
         el('h3', { textContent: year }), el('ol', {}, ...group.map(paperItem))));
 
-      const stickers = group.map((p) => {
+      const squares = group.map((p) => {
         const s = el('a', { href: '#paper-' + fileCode(p), title: p.title, data: { topic: topicOf(p) } });
         s.setAttribute('aria-label', p.title);
         return s;
       });
       $('#wall').prepend(el('div', { className: 'face' },
-        el('div', { className: 'stickers' }, ...stickers), el('h3', { textContent: year })));
+        el('div', { className: 'squares' }, ...squares), el('h3', { textContent: year })));
     }
 
     const show = (topic) => {
@@ -107,7 +107,7 @@ async function loadPublications() {
       const b = e.target.closest('button');
       if (b) show(b.dataset.topic);
     });
-    // A dimmed sticker points to a hidden paper: bring the full list back first
+    // A dimmed square points to a hidden paper: bring the full list back first
     $('#wall').addEventListener('click', (e) => {
       if (e.target.closest('a.off')) show('all');
     });
@@ -139,49 +139,6 @@ async function loadService() {
   }
 }
 
-// ===== Cube: three visible faces, 27 stickers =====
-function setupCube() {
-  const svg = $('#cube'), button = $('#solve');
-  const colors = ['#ffffff', '#ee5a50', '#5b95f5'];
-  const S = 50, H = S * 0.577; // isometric unit
-  // Each face: origin, then the two directions its stickers run along
-  const faces = [
-    [[0, 0], [S, H], [-S, H]],
-    [[-3 * S, 3 * H], [S, H], [0, 2 * H]],
-    [[0, 6 * H], [S, -H], [0, 2 * H]],
-  ];
-  const path = (d, fill) => {
-    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    p.setAttribute('d', d);
-    p.setAttribute('fill', fill);
-    svg.append(p);
-    return p;
-  };
-  const quad = ([o, u, v], a, b, size, pad) => {
-    const at = (i, j) => [0, 1].map((k) => (o[k] + u[k] * i + v[k] * j).toFixed(1)).join(' ');
-    const [a0, a1, b0, b1] = [a + pad, a + size - pad, b + pad, b + size - pad];
-    return `M${at(a0, b0)}L${at(a1, b0)}L${at(a1, b1)}L${at(a0, b1)}Z`;
-  };
-  faces.forEach((f) => path(quad(f, 0, 0, 3, 0), '#172023'));
-  const stickers = faces.flatMap((f, face) => Array.from({ length: 9 }, (_, i) => ({
-    face, node: path(quad(f, i % 3, Math.floor(i / 3), 1, 0.07), colors[face]),
-  })));
-  const extra = ['#35b26f', '#f58f35', ...colors];
-  const scramble = () => stickers.forEach((s, i) => s.node.setAttribute('fill', extra[(i * 7 + (i >> 2)) % extra.length]));
-  scramble();
-
-  let solved = false;
-  button.addEventListener('click', () => {
-    solved = !solved;
-    button.textContent = solved ? 'Scramble it again' : 'Solve this one';
-    if (!solved) return scramble();
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    stickers.forEach((s, i) => setTimeout(() => {
-      if (solved) s.node.setAttribute('fill', colors[s.face]);
-    }, still ? 0 : i * 45));
-  });
-}
-
 // ===== Email (kept out of the HTML to limit spam) =====
 function setupEmail() {
   const email = atob('Z2lhbW1hcmlhLmdpb3JkYW5vQHVuaXBlZ2Fzby5pdA==');
@@ -191,6 +148,5 @@ function setupEmail() {
 }
 
 setupEmail();
-setupCube();
 loadPublications();
 loadService();
