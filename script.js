@@ -192,7 +192,7 @@ async function loadSpecials() {
           <span class="special-year">${it.year || ''}</span>
         </div>
         <h3 class="special-title">${it.title || ''}
-          ${it.role ? `<span class="role-badge">${it.role}</span>` : ''}
+          ${it.role ? `<span class="role-badge">${it.role_label || it.role}</span>` : ''}
         </h3>
         <div class="special-actions">
           ${it.url ? `<a class="btn btn-primary" href="${it.url}" target="_blank" rel="noopener noreferrer">Open</a>` : ''}
@@ -200,6 +200,15 @@ async function loadSpecials() {
       `;
       container.appendChild(card);
     }
+
+    document.querySelectorAll('.specials-controls [data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const role = btn.dataset.filter;
+        container.querySelectorAll('.special-card').forEach(card => {
+          card.hidden = role !== 'all' && card.dataset.role !== role;
+        });
+      });
+    });
   } catch (err) {
     container.innerHTML = '<p role="alert">Could not load specials. Please try again later.</p>';
     console.error('Specials load error:', err);
@@ -210,7 +219,7 @@ async function loadSpecials() {
 function setupObfuscatedEmailButton() {
   const btn = document.getElementById('btn-contact');
   if (!btn) return;
-  const b64 = 'Z2lhbW1hcmlhLmdpb3JkYW5vQHVuaXNhLml0';
+  const b64 = 'Z2lhbW1hcmlhLmdpb3JkYW5vQHVuaXBlZ2Fzby5pdA==';
   const email = atob(b64);
   btn.addEventListener('click', (e) => {
     e.preventDefault();

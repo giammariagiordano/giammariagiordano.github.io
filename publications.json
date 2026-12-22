@@ -1,7 +1,7 @@
 [
   {
     "title": "On the use of artificial intelligence to deal with privacy in IoT systems: A systematic literature review",
-    "authors": "Giammaria Giordano, Filomena Ferrucci, Fabio Palomba",
+    "authors": "Giammaria Giordano, Fabio Palomba, Filomena Ferrucci",
     "venue": "Journal of Systems and Software (JSS)",
     "year": "2022",
     "type": "journal",
@@ -19,7 +19,7 @@
   },
   {
     "title": "A Preliminary Conceptualization and Analysis on Automated Static Analysis Tools for Vulnerability Detection in Android Apps",
-    "authors": "Giammaria Giordano, Filomena Ferrucci, Fabio Palomba",
+    "authors": "Giammaria Giordano, Fabio Palomba, Filomena Ferrucci",
     "venue": "Euromicro SEAA",
     "year": "2022",
     "type": "conference",
@@ -57,7 +57,7 @@
     "title": "The Yin and Yang of Software Quality: On the Relationship between Design Patterns and Code Smells",
     "authors": "Giammaria Giordano, Giulia Sellitto, Aurelio Sepe, Fabio Palomba, Filomena Ferrucci",
     "venue": "Euromicro SEAA",
-    "year": "2024",
+    "year": "2023",
     "type": "conference",
     "best_paper": true,
     "pdf": "papers/C4.pdf"
@@ -118,7 +118,7 @@
   },
   {
     "title": "The candle is burning out on its own...: Modeling Fatigue and Empathy Among Chinese Developers",
-    "authors": "Damian Tamburri, Haotian. Zhang, Kelly Blincoe, Rick  Kazman, Giammaria Giordano, Vvaleria Pontillo, F. Palomba",
+    "authors": "Damian A. Tamburri, Haotian Zhang, Kelly Blincoe, Rick Kazman, Giammaria Giordano, Valeria Pontillo, Fabio Palomba",
     "venue": "Euromicro SEAA",
     "year": "2025",
     "type": "conference",
@@ -205,5 +205,41 @@
     "type": "conference",
     "best_paper": false,
     "pdf": "papers/C16.pdf"
+  },
+  {
+    "title": "Are We Architecting What Quantum Practitioners Need? On the Architectural Knowledge Gap in Hybrid Quantum-Classical Systems",
+    "authors": "Valeria Pontillo, Giammaria Giordano, Amleto Di Salle, Fabiano Pecorelli, Fabio Palomba",
+    "venue": "IEEE International Conference on Software Architecture (ICSA)",
+    "year": "2027",
+    "type": "conference",
+    "best_paper": false,
+    "code": "C17"
+  },
+  {
+    "title": "Data Preparation for Fairness-Performance Trade-Offs: A Practitioner-Friendly Alternative?",
+    "authors": "Gianmario Voria, Rebecca Di Matteo, Giammaria Giordano, Gemma Catolino, Fabio Palomba",
+    "venue": "Empirical Software Engineering (EMSE) - Accepted, in press",
+    "year": "2026",
+    "type": "journal",
+    "best_paper": false,
+    "code": "J10"
+  },
+  {
+    "title": "Detecting Semantic Data Smells with BERT: A Transformer-Based Approach to Data Quality",
+    "authors": "Gilberto Recupito, Giammaria Giordano, Dario Di Nucci, Fabio Palomba",
+    "venue": "Workshop on Machine Learning Operations (MLOps25)",
+    "year": "2025",
+    "type": "conference",
+    "best_paper": false,
+    "code": "C6"
+  },
+  {
+    "title": "How May Deep Learning Testing Inform Model Generalizability? The Case of Image Classification",
+    "authors": "Giammaria Giordano, Valeria Pontillo, Giusy Annunziata, Antonio Cimino, Filomena Ferrucci, Fabio Palomba",
+    "venue": "International Summer School on Software Engineering (ISSSE)",
+    "year": "2023",
+    "type": "conference",
+    "best_paper": false,
+    "pdf": "papers/C3.pdf"
   }
 ]

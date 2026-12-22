@@ -1,30 +1,76 @@
 [
   {
-    "title": "SQA4AI 2025 – Software Quality Assurance for AI-Enabled Systems (Workshop)",
+    "title": "International Workshop on Software Quality Assurance for Artificial Intelligence (4th edition)",
     "role": "organizer",
-    "venue": "SQA4AI 2025",
-    "year": "2025",
-    "url": "https://sqa4ai2025.github.io/SQA4AI2025/"
+    "role_label": "Co-Chair",
+    "venue": "SQA4AI @ SANER 2027",
+    "year": "2027"
   },
   {
-    "title": "SQA4AI – Workshop on Software Quality Assurance for AI-Enabled Systems",
+    "title": "EXTRA: Explainable and Trustworthy Applications",
     "role": "organizer",
-    "venue": "SQA4AI Workshop",
-    "year": "2024",
+    "role_label": "Track Co-Chair",
+    "venue": "Euromicro SEAA 2026 and 2027",
+    "year": "2027"
+  },
+  {
+    "title": "International Workshop on Software Quality Assurance for Artificial Intelligence (3rd edition)",
+    "role": "organizer",
+    "role_label": "Co-Chair",
+    "venue": "SQA4AI @ SANER 2026",
+    "year": "2026",
     "url": "https://sqa4ai-ws.github.io/"
   },
   {
-    "title": "Special Issue: Emerging Concerns and Defect Patterns in Software Systems",
-    "role": "coordinator",
+    "title": "1st Symposium on Neurosymbolic Artificial Intelligence for Healthcare",
+    "role": "organizer",
+    "role_label": "Proceedings Chair",
+    "venue": "NeSy4H 2026",
+    "year": "2026"
+  },
+  {
+    "title": "Editorial Board",
+    "role": "editor",
+    "role_label": "Editorial Board Member",
+    "venue": "Journal of Software: Evolution and Process (JSEP)",
+    "year": "2026"
+  },
+  {
+    "title": "Special Issue: Software Quality Assurance for Artificial Intelligence",
+    "role": "editor",
+    "role_label": "Guest Editor",
+    "venue": "Journal of Systems and Software (JSS)",
+    "year": "2026"
+  },
+  {
+    "title": "International Workshop on Software Quality Assurance for Artificial Intelligence (2nd edition)",
+    "role": "organizer",
+    "role_label": "Lead Organizer",
+    "venue": "SQA4AI @ SANER 2025",
+    "year": "2025"
+  },
+  {
+    "title": "Special Issue: Emerging Concerns in Technical Debt Management",
+    "role": "editor",
+    "role_label": "Lead Guest Editor",
     "venue": "Empirical Software Engineering (EMSE)",
     "year": "2025",
     "url": "https://emsejournal.github.io/special_issues/2025_Emerging_Concerns.html"
   },
   {
-    "title": "CFP: Using AI Models to Improve Code Quality, Productivity, and Reliability",
-    "role": "coordinator",
-    "venue": "IEEE Software (CFP)",
+    "title": "Special Issue: AI Models for Code Improvement",
+    "role": "editor",
+    "role_label": "Guest Editor",
+    "venue": "IEEE Software",
     "year": "2025",
     "url": "https://www.computer.org/digital-library/magazines/so/cfp-ai-models-code-improvement"
+  },
+  {
+    "title": "International Workshop on Software Quality Assurance for Artificial Intelligence (1st edition)",
+    "role": "organizer",
+    "role_label": "Web and Publicity Chair",
+    "venue": "SQA4AI @ SANER 2022",
+    "year": "2022",
+    "url": "https://sqa4ai.github.io/sqa4ai2022/"
   }
 ]

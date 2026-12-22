@@ -331,3 +331,16 @@ body {
   overflow: hidden;
   box-shadow: var(--shadow-md);
 }
+
+/* ===== Career ===== */
+.career-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 2rem; }
+.career-block { background: var(--bg-white); padding: 2rem; border-radius: 12px; box-shadow: var(--shadow-md); border: 1px solid var(--border-light); }
+.career-block h3 { color: var(--primary-color); font-weight: 600; margin-bottom: 1rem; }
+.career-list { list-style: none; }
+.career-list li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .6rem 0; border-top: 1px solid var(--border-light); font-size: .95rem; }
+.career-date { color: var(--text-light); font-size: .875rem; }
+@media (max-width: 480px) { .career-list li { grid-template-columns: 1fr; gap: .1rem; } }
+
+/* Outline buttons on the light background */
+.specials-controls .btn-outline { color: var(--primary-color); border-color: var(--border-gray); }
+.specials-controls .btn-outline:hover { background: var(--bg-gray); border-color: var(--primary-color); }
