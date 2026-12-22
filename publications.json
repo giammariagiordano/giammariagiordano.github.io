@@ -213,7 +213,8 @@
     "year": "2027",
     "type": "conference",
     "best_paper": false,
-    "code": "C17"
+    "code": "C17",
+    "pdf": "papers/C17.pdf"
   },
   {
     "title": "Data Preparation for Fairness-Performance Trade-Offs: A Practitioner-Friendly Alternative?",
@@ -222,7 +223,8 @@
     "year": "2026",
     "type": "journal",
     "best_paper": false,
-    "code": "J10"
+    "code": "J10",
+    "pdf": "papers/J10.pdf"
   },
   {
     "title": "Detecting Semantic Data Smells with BERT: A Transformer-Based Approach to Data Quality",
@@ -231,7 +233,8 @@
     "year": "2025",
     "type": "conference",
     "best_paper": false,
-    "code": "C6"
+    "code": "C6",
+    "pdf": "papers/C18.pdf"
   },
   {
     "title": "How May Deep Learning Testing Inform Model Generalizability? The Case of Image Classification",
