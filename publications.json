@@ -187,6 +187,23 @@
     "type": "conference",
     "best_paper": false,
     "pdf": "papers/C14.pdf"
+  },
+  {
+    "title": "CodeSmind: Static Analysis and LLM-assisted Reasoning for ML-specific Code Smells Assessment",
+    "authors": "Martina De Lucia, Alessandra Raia, Gilberto Recupito, Giammaria Giordano, Andrea De Lucia, Fabio Palomba",
+    "venue": "IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER)",
+    "year": "2027",
+    "type": "conference",
+    "best_paper": false,
+    "pdf": "papers/C15.pdf"
+  },
+  {
+    "title": "Developers Do Not Burn Out in a Week: Conceptualizing and Detecting Strain Debt",
+    "authors": "Giammaria Giordano, Francesco Maria Torino, Fabio Palomba",
+    "venue": "International Conference on Cooperative and Human Aspects of Software Engineering (CHASE)",
+    "year": "2027",
+    "type": "conference",
+    "best_paper": false,
+    "pdf": "papers/C16.pdf"
   }
-  
 ]
