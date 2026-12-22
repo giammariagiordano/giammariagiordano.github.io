@@ -1,236 +1,196 @@
-// ===== Config =====
-const PUBLICATIONS_URL = 'publications.json';
-const SPECIALS_URL = 'specials.json';
-
-// --- helper robusto per risolvere link relativi (funziona anche in sottocartella GitHub Pages)
-const resolveHref = (p) => (p ? new URL(p, document.baseURI).toString() : null);
-
-// ===== Helper: estrazione codice J/C + numero (da id/code o dal nome PDF) =====
-const extractCode = (p) => {
-  const raw = (p.id || p.code || p.pdf || '').toString();
-  const m = raw.match(/([JC])\s*(\d+)/i);
-  if (!m) return { prefix: 'Z', num: -1 };
-  return { prefix: m[1].toUpperCase(), num: parseInt(m[2], 10) };
+// Papers live in publications.json, service activities in specials.json.
+// A paper's "topic" picks its sticker color: quality, ml, fairness, human or other.
+const TOPICS = {
+  all: 'All papers',
+  quality: 'Software quality',
+  ml: 'ML-enabled systems',
+  fairness: 'Fairness',
+  human: 'Human factors',
+  other: 'Other topics',
 };
+const $ = (s) => document.querySelector(s);
 
-// Ordine dei prefissi nello stesso anno (modifica qui se vuoi C prima di J)
-const prefixRank = (prefix) => (prefix === 'J' ? 0 : prefix === 'C' ? 1 : 2);
+// Small DOM helper: text is always inserted as text, never as markup
+function el(tag, props = {}, ...children) {
+  const { data, ...rest } = props;
+  const node = Object.assign(document.createElement(tag), rest);
+  Object.assign(node.dataset, data);
+  node.append(...children);
+  return node;
+}
 
-// ===== Publications Rendering con SCORRIMENTO + bottoni allineati =====
+async function getJSON(url) {
+  const resp = await fetch(url, { cache: 'no-store' });
+  if (!resp.ok) throw new Error('HTTP ' + resp.status);
+  return resp.json();
+}
+
+// ===== Papers =====
+const topicOf = (p) => (p.topic in TOPICS ? p.topic : 'other');
+const fileCode = (p) => (p.pdf || '').match(/([^/]+)\.pdf$/i)?.[1] || p.code || '';
+
+// Same order as the CV: year, then journals before conferences, then newest number first
+function sortKey(p) {
+  const m = String(p.code || fileCode(p)).match(/([JC])(\d+)/i);
+  return [Number(p.year) || 0, m?.[1].toUpperCase() === 'J' ? 1 : 0, m ? Number(m[2]) : -1];
+}
+function comparePapers(a, b) {
+  const ka = sortKey(a), kb = sortKey(b);
+  return kb[0] - ka[0] || kb[1] - ka[1] || kb[2] - ka[2];
+}
+
+function authorLine(authors) {
+  const me = 'Giammaria Giordano';
+  const parts = String(authors || '').replace(/\.$/, '').split(me);
+  const line = el('p');
+  parts.forEach((part, i) => {
+    if (i) line.append(el('strong', { textContent: me }));
+    line.append(part);
+  });
+  return line;
+}
+
+function paperItem(p) {
+  const text = el('div', {},
+    el('h4', { textContent: p.title }),
+    authorLine(p.authors),
+    el('p', { textContent: p.venue || '' }));
+  if (p.best_paper) text.append(el('span', { className: 'award', textContent: 'Best Paper Award' }));
+  const item = el('li', { className: 'paper', id: 'paper-' + fileCode(p), data: { topic: topicOf(p) } }, text);
+  if (p.pdf) {
+    const link = el('a', { href: p.pdf, textContent: 'PDF' });
+    link.setAttribute('aria-label', 'PDF of ' + p.title);
+    item.append(link);
+  }
+  return item;
+}
+
 async function loadPublications() {
-  const listHost = document.querySelector('#publications-list');
-  listHost.innerHTML = '<p class="fade-in">Loading publications…</p>';
-
+  const list = $('#publications-list');
   try {
-    // cache busting extra (oltre a cache: 'no-store') per evitare caching aggressivo su Pages/CDN
-    const bust = `v=${Date.now()}`;
-    const resp = await fetch(`${PUBLICATIONS_URL}?${bust}`, { cache: 'no-store' });
-    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    const pubs = await resp.json();
+    const papers = (await getJSON('publications.json')).sort(comparePapers);
+    const years = [...new Set(papers.map((p) => String(p.year)))];
+    const count = (t) => (t === 'all' ? papers.length : papers.filter((p) => topicOf(p) === t).length);
 
-    // Group by year (desc) + "Unknown" in fondo
-    const byYear = pubs.reduce((acc, p) => {
-      const y = (p.year !== undefined && p.year !== null && String(p.year).trim() !== '')
-        ? String(p.year).trim()
-        : 'Unknown';
-      (acc[y] ||= []).push(p);
-      return acc;
-    }, {});
-
-    const years = Object.keys(byYear).sort((a, b) => {
-      if (a === 'Unknown') return 1;
-      if (b === 'Unknown') return -1;
-      return Number(b) - Number(a); // sort numerico: 2026 prima di 2025
-    });
-
-    // Debug utile (apri DevTools Console)
-    console.log('[Publications] Loaded:', pubs.length, 'Years:', years);
-
-    // Toolbar (chips anni + bottoni scorrimento)
-    const toolbar = document.createElement('div');
-    toolbar.className = 'publications-toolbar';
-
-    const chips = document.createElement('div');
-    chips.className = 'pub-year-chips';
-    const allChip = document.createElement('button');
-    allChip.className = 'pub-chip active';
-    allChip.textContent = 'All';
-    allChip.dataset.year = 'all';
-    chips.appendChild(allChip);
-    years.forEach(y => {
-      const c = document.createElement('button');
-      c.className = 'pub-chip';
-      c.textContent = y;
-      c.dataset.year = y;
-      chips.appendChild(c);
-    });
-
-    const controls = document.createElement('div');
-    controls.className = 'pub-controls';
-    const prevBtn = Object.assign(document.createElement('button'), { className: 'pub-btn', innerText: '◀ Prev', type: 'button', 'aria-label': 'Previous' });
-    const nextBtn = Object.assign(document.createElement('button'), { className: 'pub-btn', innerText: 'Next ▶', type: 'button', 'aria-label': 'Next' });
-    controls.append(prevBtn, nextBtn);
-
-    toolbar.append(chips, controls);
-
-    // Scroller
-    const wrap = document.createElement('div');
-    wrap.className = 'pub-scroller-wrap';
-    const scroller = document.createElement('div');
-    scroller.className = 'pub-scroller';
-    wrap.appendChild(scroller);
-
-    // Render cards
-    function renderCards(filterYear = 'all') {
-      scroller.innerHTML = '';
-      const items = filterYear === 'all'
-        ? pubs
-        : pubs.filter(p => String(p.year).trim() === String(filterYear).trim());
-
-      items
-        .sort((a, b) => {
-          // 1) anno decrescente
-          const ay = Number(String(a.year || 0).trim()) || 0;
-          const by = Number(String(b.year || 0).trim()) || 0;
-          if (ay !== by) return by - ay;
-
-          // 2) entro lo stesso anno: prima per tipo (J poi C), poi per numero decrescente (10 > 9 > 8)
-          const ac = extractCode(a);
-          const bc = extractCode(b);
-
-          const pr = prefixRank(ac.prefix) - prefixRank(bc.prefix);
-          if (pr !== 0) return pr;
-
-          if (ac.num !== bc.num) return bc.num - ac.num;
-
-          // 3) tie-breaker stabile
-          return String(a.title || '').localeCompare(String(b.title || ''));
-        })
-        .forEach(pub => {
-          const bestBadge = pub.best_paper ? '<span title="Best Paper" aria-label="Best Paper" style="margin-left:8px">🏆</span>' : '';
-          const pdfHref = resolveHref(pub.pdf);
-          const pdfBtn = pdfHref
-            ? `<a class="btn btn-primary" href="${pdfHref}" download>Download PDF</a>`
-            : '';
-
-          const el = document.createElement('div');
-          el.className = 'publication-item fade-in';
-          el.innerHTML = `
-            <div class="publication-meta">
-              <div class="publication-content">
-                <h3>${pub.title} ${bestBadge}</h3>
-                <div class="publication-authors">${pub.authors || ''}</div>
-                <div class="publication-venue">${pub.venue || ''}</div>
-              </div>
-              <div class="publication-actions">
-                ${pdfBtn}
-              </div>
-              <div class="publication-year">${pub.year || ''}</div>
-            </div>
-          `;
-          scroller.appendChild(el);
-        });
+    for (const [topic, label] of Object.entries(TOPICS)) {
+      if (!count(topic)) continue;
+      $('#topics').append(el('button', { type: 'button', data: { topic }, textContent: `${label} (${count(topic)})` }));
     }
 
-    // Initial paint
-    listHost.innerHTML = '';
-    listHost.append(toolbar, wrap);
-    renderCards('all');
+    list.replaceChildren();
+    for (const year of years) {
+      const group = papers.filter((p) => String(p.year) === year);
+      list.append(el('section', { className: 'year' },
+        el('h3', { textContent: year }), el('ol', {}, ...group.map(paperItem))));
 
-    // Chip filter
-    chips.addEventListener('click', (e) => {
-      const btn = e.target.closest('.pub-chip');
-      if (!btn) return;
-      chips.querySelectorAll('.pub-chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      renderCards(btn.dataset.year);
-      scroller.scrollTo({ left: 0, behavior: 'instant' });
+      const stickers = group.map((p) => {
+        const s = el('a', { href: '#paper-' + fileCode(p), title: p.title, data: { topic: topicOf(p) } });
+        s.setAttribute('aria-label', p.title);
+        return s;
+      });
+      $('#wall').prepend(el('div', { className: 'face' },
+        el('div', { className: 'stickers' }, ...stickers), el('h3', { textContent: year })));
+    }
+
+    const show = (topic) => {
+      const match = (n) => topic === 'all' || n.dataset.topic === topic;
+      $('#topics').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.topic === topic));
+      $('#wall').querySelectorAll('a').forEach((a) => a.classList.toggle('off', !match(a)));
+      list.querySelectorAll('.paper').forEach((p) => { p.hidden = !match(p); });
+      list.querySelectorAll('.year').forEach((y) => { y.hidden = !y.querySelector('.paper:not([hidden])'); });
+      const n = count(topic);
+      $('#pub-status').textContent = topic === 'all' ? `${n} papers` : `${n} of ${papers.length} papers: ${TOPICS[topic]}`;
+    };
+    show('all');
+
+    $('#topics').addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (b) show(b.dataset.topic);
     });
-
-    // Scroll controls
-    const scrollAmount = () => scroller.clientWidth * 0.9;
-    prevBtn.addEventListener('click', () => scroller.scrollBy({ left: -scrollAmount(), behavior: 'smooth' }));
-    nextBtn.addEventListener('click', () => scroller.scrollBy({ left:  scrollAmount(), behavior: 'smooth' }));
-
-    // Keyboard support
-    scroller.tabIndex = 0;
-    scroller.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') nextBtn.click();
-      if (e.key === 'ArrowLeft')  prevBtn.click();
+    // A dimmed sticker points to a hidden paper: bring the full list back first
+    $('#wall').addEventListener('click', (e) => {
+      if (e.target.closest('a.off')) show('all');
     });
-
+    document.querySelectorAll('[data-show]').forEach((b) => b.addEventListener('click', () => {
+      show(b.dataset.show);
+      $('#publications').scrollIntoView();
+    }));
   } catch (err) {
-    listHost.innerHTML = `
-      <p role="alert" style="line-height:1.6">
-        Could not load publications.<br>
-        <small>Dettagli: ${String(err)}</small>
-      </p>`;
+    list.replaceChildren(el('p', { textContent: 'The papers could not be loaded. Reload the page, or find them on Google Scholar.' }));
     console.error('Publications load error:', err);
   }
 }
 
-// ===== Specials Rendering =====
-async function loadSpecials() {
-  const container = document.querySelector('#specials-list');
-  if (!container) return;
-  container.innerHTML = '<p class="fade-in">Loading specials…</p>';
+// ===== Service =====
+async function loadService() {
+  const host = $('#specials-list');
   try {
-    const resp = await fetch(SPECIALS_URL, { cache: 'no-store' });
-    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    const items = await resp.json();
-
-    items.sort((a,b) => String(b.year).localeCompare(String(a.year)));
-
-    container.innerHTML = '';
-    for (const it of items) {
-      const card = document.createElement('article');
-      card.className = 'special-card fade-in';
-      card.dataset.role = it.role || 'other';
-      card.innerHTML = `
-        <div class="special-meta">
-          <span class="special-venue">${it.venue || ''}</span>
-          <span class="special-year">${it.year || ''}</span>
-        </div>
-        <h3 class="special-title">${it.title || ''}
-          ${it.role ? `<span class="role-badge">${it.role_label || it.role}</span>` : ''}
-        </h3>
-        <div class="special-actions">
-          ${it.url ? `<a class="btn btn-primary" href="${it.url}" target="_blank" rel="noopener noreferrer">Open</a>` : ''}
-        </div>
-      `;
-      container.appendChild(card);
-    }
-
-    document.querySelectorAll('.specials-controls [data-filter]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const role = btn.dataset.filter;
-        container.querySelectorAll('.special-card').forEach(card => {
-          card.hidden = role !== 'all' && card.dataset.role !== role;
-        });
-      });
-    });
+    const items = (await getJSON('specials.json')).sort((a, b) => Number(b.year) - Number(a.year));
+    const column = (title, role) => el('div', {}, el('h3', { textContent: title }),
+      el('ul', {}, ...items.filter((i) => i.role === role).map((i) => el('li', {},
+        el('span', { textContent: i.year }),
+        el('div', {},
+          el('strong', {}, i.url ? el('a', { href: i.url, target: '_blank', rel: 'noopener noreferrer', textContent: i.title }) : i.title),
+          el('span', { textContent: `${i.role_label || i.role}, ${i.venue}` }))))));
+    host.replaceChildren(column('Events', 'organizer'), column('Journals', 'editor'));
   } catch (err) {
-    container.innerHTML = '<p role="alert">Could not load specials. Please try again later.</p>';
-    console.error('Specials load error:', err);
+    host.replaceChildren(el('p', { textContent: 'The activities could not be loaded. Reload the page to try again.' }));
+    console.error('Service load error:', err);
   }
 }
 
-// ===== Obfuscated email button =====
-function setupObfuscatedEmailButton() {
-  const btn = document.getElementById('btn-contact');
-  if (!btn) return;
-  const b64 = 'Z2lhbW1hcmlhLmdpb3JkYW5vQHVuaXBlZ2Fzby5pdA==';
-  const email = atob(b64);
-  btn.addEventListener('click', (e) => {
-    e.preventDefault();
-    const subject = encodeURIComponent('Hello Giammaria');
-    window.location.href = `mailto:${email}?subject=${subject}`;
+// ===== Cube: three visible faces, 27 stickers =====
+function setupCube() {
+  const svg = $('#cube'), button = $('#solve');
+  const colors = ['#ffffff', '#ee5a50', '#5b95f5'];
+  const S = 50, H = S * 0.577; // isometric unit
+  // Each face: origin, then the two directions its stickers run along
+  const faces = [
+    [[0, 0], [S, H], [-S, H]],
+    [[-3 * S, 3 * H], [S, H], [0, 2 * H]],
+    [[0, 6 * H], [S, -H], [0, 2 * H]],
+  ];
+  const path = (d, fill) => {
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', d);
+    p.setAttribute('fill', fill);
+    svg.append(p);
+    return p;
+  };
+  const quad = ([o, u, v], a, b, size, pad) => {
+    const at = (i, j) => [0, 1].map((k) => (o[k] + u[k] * i + v[k] * j).toFixed(1)).join(' ');
+    const [a0, a1, b0, b1] = [a + pad, a + size - pad, b + pad, b + size - pad];
+    return `M${at(a0, b0)}L${at(a1, b0)}L${at(a1, b1)}L${at(a0, b1)}Z`;
+  };
+  faces.forEach((f) => path(quad(f, 0, 0, 3, 0), '#172023'));
+  const stickers = faces.flatMap((f, face) => Array.from({ length: 9 }, (_, i) => ({
+    face, node: path(quad(f, i % 3, Math.floor(i / 3), 1, 0.07), colors[face]),
+  })));
+  const extra = ['#35b26f', '#f58f35', ...colors];
+  const scramble = () => stickers.forEach((s, i) => s.node.setAttribute('fill', extra[(i * 7 + (i >> 2)) % extra.length]));
+  scramble();
+
+  let solved = false;
+  button.addEventListener('click', () => {
+    solved = !solved;
+    button.textContent = solved ? 'Scramble it again' : 'Solve this one';
+    if (!solved) return scramble();
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    stickers.forEach((s, i) => setTimeout(() => {
+      if (solved) s.node.setAttribute('fill', colors[s.face]);
+    }, still ? 0 : i * 45));
   });
 }
 
-// ===== Init =====
-document.addEventListener('DOMContentLoaded', () => {
-  loadPublications();
-  loadSpecials();
-  setupObfuscatedEmailButton();
-});
+// ===== Email (kept out of the HTML to limit spam) =====
+function setupEmail() {
+  const email = atob('Z2lhbW1hcmlhLmdpb3JkYW5vQHVuaXBlZ2Fzby5pdA==');
+  for (const id of ['#btn-contact', '#footer-contact']) {
+    $(id).href = `mailto:${email}?subject=${encodeURIComponent('Hello Giammaria')}`;
+  }
+}
+
+setupEmail();
+setupCube();
+loadPublications();
+loadService();

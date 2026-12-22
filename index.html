@@ -4,291 +4,151 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Giammaria Giordano - Software Engineering Researcher</title>
-  <meta name="description" content="Portfolio of Giammaria Giordano, Software Engineering researcher at Pegaso University, focusing on software quality and the engineering of AI-enabled systems." />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Giammaria Giordano, Software Engineering researcher at Pegaso University, focusing on software quality and the engineering of AI-enabled systems." />
+  <meta name="theme-color" content="#2c3639" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
-  <!-- Navigation -->
-  <nav class="navbar" role="navigation" aria-label="Main">
-    <div class="nav-container">
-      <a class="logo" href="#home" aria-label="Go to home">
-        <img src="assets/images/logo.png" alt="Giammaria Giordano Logo">
-      </a>
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#career">Career</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#specials">Service</a></li>
-        <li><a href="#hobbies">Hobbies</a></li>
-        
-        <!-- <li><a href="#contact">Contact</a></li> -->
-      </ul>
-    </div>
-  </nav>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero" aria-labelledby="hero-title">
-    <div class="hero-content">
+  <header class="top">
+    <a class="name" href="#home">Giammaria Giordano</a>
+    <nav aria-label="Main">
+      <a href="#research">Research</a>
+      <a href="#publications">Papers</a>
+      <a href="#career">Career</a>
+      <a href="#service">Service</a>
+      <a href="#hobbies">Cube</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero" aria-labelledby="hero-title">
       <div class="hero-text">
-        <h1 id="hero-title">Hello, I'm <span class="accent">Giammaria</span></h1>
-        <p>Tenure-Track Researcher at Pegaso University | Software Quality | Engineering of AI-enabled Systems</p>
-        <div class="cta-buttons">
-          <a href="#research" class="btn btn-primary">View My Research</a>
-          <a id="btn-contact" class="btn btn-outline" href="#contact">Get In Touch</a>
+        <h1 id="hero-title">I study how software quality evolves, and what changes when AI joins the system.</h1>
+        <p>I'm Giammaria Giordano, Tenure-Track Researcher in Computer Science at Pegaso University, Italy.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#publications">Read my papers</a>
+          <a class="btn" id="btn-contact" href="#contact">Email me</a>
         </div>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <img src="assets/images/giammaria.png" alt="Giammaria Giordano" class="hero-image">
-      </div>
-    </div>
-  </section>
+      <img class="portrait" src="assets/images/giammaria.webp" width="1024" height="1024" alt="Illustrated portrait of Giammaria Giordano" />
+    </section>
 
-  <!-- About Section -->
-  <section id="about" class="section about" aria-labelledby="about-title">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title" id="about-title">About Me</h2>
-        <p class="section-subtitle">Software Engineering researcher focusing on software quality and on the engineering of AI-enabled systems</p>
+    <section id="research" class="band" aria-labelledby="research-title">
+      <div class="intro">
+        <h2 id="research-title">Research</h2>
+        <p>I combine empirical software engineering and mining software repositories to understand how quality evolves in traditional and machine-learning-based software, and to turn this evidence into practices and tools that engineers can adopt.</p>
       </div>
-      <div class="about-content">
-        <div class="about-image">
-          <div class="about-card">
-            <h3>Pegaso University</h3>
-            <p>Tenure-Track Researcher (RTT) in Computer Science since February 2026.</p>
-          </div>
-        </div>
-        <div class="about-text">
-          <p>My work combines empirical software engineering and mining software repositories to understand how quality evolves in traditional and machine-learning-based software, and to turn this evidence into practices and tools that engineers can adopt.</p>
-          <p>I am a Tenure-Track Researcher at Pegaso University, where I teach six courses in bachelor's and master's degree programs. I received my Ph.D. in Computer Science from the University of Salerno in 2024, where I then worked as a Research Fellow and Postdoctoral Researcher on fairness engineering projects. I have also conducted research periods in the Netherlands and Canada.</p>
-          <div class="stats" role="list">
-            <div class="stat-item" role="listitem">
-              <span class="stat-number" aria-label="Publications count">25+</span>
-              <span class="stat-label">Publications</span>
-            </div>
-            <div class="stat-item" role="listitem">
-              <span class="stat-number" aria-label="Q1 journal articles">9</span>
-              <span class="stat-label">Q1 Journal Articles</span>
-            </div>
-            <div class="stat-item" role="listitem">
-              <span class="stat-number" aria-label="Scopus citations">136</span>
-              <span class="stat-label">Citations (Scopus, Dec 2026)</span>
-            </div>
-          </div>
-        </div>
+      <div class="lines">
+        <article data-topic="quality">
+          <h3>Software quality and evolution</h3>
+          <p>How reuse mechanisms (inheritance, delegation, code reuse) and design choices affect code quality, defect proneness, and maintenance effort over time.</p>
+          <button type="button" data-show="quality">Show papers</button>
+        </article>
+        <article data-topic="ml">
+          <h3>Quality of ML&#8209;enabled systems</h3>
+          <p>Quality assessment for systems that embed machine learning, where code, data, and models evolve together.</p>
+          <button type="button" data-show="ml">Show papers</button>
+        </article>
+        <article data-topic="fairness">
+          <h3>Fairness and responsible AI engineering</h3>
+          <p>Fairness as a software engineering concern, from requirements to practices and tools.</p>
+          <button type="button" data-show="fairness">Show papers</button>
+        </article>
+        <article data-topic="human">
+          <h3>Human factors</h3>
+          <p>How developers' well-being, such as fatigue, empathy, and abrupt disengagement, shapes software development.</p>
+          <button type="button" data-show="human">Show papers</button>
+        </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Research Section -->
-  <section id="research" class="section" aria-labelledby="research-title">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title" id="research-title">My Research</h2>
-        <p class="section-subtitle">Making software, and in particular AI-enabled software, measurably maintainable, reliable, and fair</p>
+    <section id="publications" aria-labelledby="publications-title">
+      <div class="wall-band">
+        <h2 id="publications-title">Papers</h2>
+        <p>Each sticker is a paper. Pick a color to filter, or a sticker to jump to it.</p>
+        <div id="topics" class="topics" role="group" aria-label="Filter papers by topic"></div>
+        <div id="wall" class="wall"></div>
       </div>
-      <div class="research-grid">
-        <div class="research-card">
-          <div class="research-icon">📈</div>
-          <h3>Software Quality and Evolution</h3>
-          <p>I study how reuse mechanisms (inheritance, delegation, code reuse) and design choices affect code quality, defect proneness, and maintenance effort over time.</p>
-        </div>
-        <div class="research-card">
-          <div class="research-icon">🤖</div>
-          <h3>Quality of ML-enabled Systems</h3>
-          <p>I extend quality assessment to systems that embed machine learning, where code, data, and models evolve together.</p>
-        </div>
-        <div class="research-card">
-          <div class="research-icon">⚖️</div>
-          <h3>Fairness and Responsible AI Engineering</h3>
-          <p>I study fairness as a software engineering concern, from requirements to practices and tools.</p>
-        </div>
-        <div class="research-card">
-          <div class="research-icon">🧠</div>
-          <h3>Human Factors</h3>
-          <p>I investigate how developers' well-being, such as fatigue, empathy, and abrupt disengagement, shapes software development.</p>
-        </div>
+      <div class="band">
+        <p id="pub-status" class="status" role="status"></p>
+        <div id="publications-list"><p>Loading papers…</p></div>
+        <noscript><p>The list of papers needs JavaScript. You can also find them on <a href="https://scholar.google.com/citations?user=nrk-z3oAAAAJ">Google Scholar</a>.</p></noscript>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Career Section -->
-  <section id="career" class="section about" aria-labelledby="career-title">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title" id="career-title">Career</h2>
-        <p class="section-subtitle">Positions, education, visiting periods, awards, and teaching</p>
+    <section id="career" class="band tint" aria-labelledby="career-title">
+      <div class="intro">
+        <h2 id="career-title">Career</h2>
+        <p>I received my Ph.D. from the University of Salerno in 2024 and worked there on fairness engineering before joining Pegaso University. So far: 9 articles in Q1 journals, 136 citations on Scopus (December 2026), and 2 best paper awards.</p>
       </div>
-      <div class="career-grid">
-        <div class="career-block">
-          <h3>Academic Positions</h3>
-          <ul class="career-list">
-            <li><span class="career-date">Feb 2026 – Present</span><div><strong>Tenure-Track Researcher (RTT)</strong><br>Pegaso University, Italy</div></li>
-            <li><span class="career-date">May 2025 – Feb 2026</span><div><strong>Postdoctoral Researcher</strong><br>University of Salerno, Italy. PNRR Fairness ecosystem</div></li>
-            <li><span class="career-date">2024 – 2025</span><div><strong>Research Fellow</strong><br>University of Salerno, Italy. Task Leader (WP5), PRIN PNRR 2022 FRINGE</div></li>
-            <li><span class="career-date">2021 – 2023</span><div><strong>Industrial Research Periods</strong><br>Business Solution, Salerno, Italy. Security analysis of Android apps</div></li>
-            <li><span class="career-date">2020</span><div><strong>Research Fellow</strong><br>University of Salerno, Italy. Internet of Things</div></li>
-          </ul>
-        </div>
-        <div class="career-block">
-          <h3>Education</h3>
-          <ul class="career-list">
-            <li><span class="career-date">2021 – 2024</span><div><strong>Ph.D. in Computer Science</strong><br>University of Salerno, Italy. Thesis: How Reusability Mechanisms and Built-in Functions Impact Code Quality Over Time</div></li>
-            <li><span class="career-date">2020</span><div><strong>M.Sc. in Computer Science</strong><br>University of Salerno, Italy. 110/110 magna cum laude</div></li>
-          </ul>
-        </div>
-        <div class="career-block">
-          <h3>Visiting Periods</h3>
-          <ul class="career-list">
-            <li><span class="career-date">Jun – Aug 2026</span><div><strong>University of Saskatchewan</strong><br>Saskatoon, Canada</div></li>
-            <li><span class="career-date">Apr – Dec 2022</span><div><strong>Jheronimus Academy of Data Science (JADS)</strong><br>'s-Hertogenbosch, the Netherlands</div></li>
-          </ul>
-        </div>
-        <div class="career-block">
-          <h3>Awards</h3>
-          <ul class="career-list">
-            <li><span class="career-date">2026</span><div><strong>Mitacs Globalink Research Award</strong><br>University of Saskatchewan, Canada</div></li>
-            <li><span class="career-date">2025</span><div><strong>Best Paper Award</strong><br>1st International Workshop on Fairness in Software Systems, SANER 2025</div></li>
-            <li><span class="career-date">2023</span><div><strong>Best Paper Award</strong><br>Euromicro SEAA 2023</div></li>
-          </ul>
-        </div>
-        <div class="career-block">
-          <h3>Teaching at Pegaso University</h3>
-          <ul class="career-list">
-            <li><span class="career-date">2026 – Present</span><div><strong>Computer Science (B.Sc.)</strong><br>Web Technologies; Generative AI Lab</div></li>
-            <li><span class="career-date">2026 – Present</span><div><strong>Other degree programs</strong><br>Information Processing Systems and Blockchain; Computer Tools for Sport; Computer and Telematics Skills; Computer Science Proficiency</div></li>
-          </ul>
-        </div>
-        <div class="career-block">
-          <h3>Scientific Service</h3>
-          <ul class="career-list">
-            <li><span class="career-date">2021 – 2026</span><div><strong>Program committees</strong><br>SANER, MSR, ICSME, EASE, TechDebt, PROFES, and others</div></li>
-            <li><span class="career-date">Journals</span><div><strong>Referee</strong><br>TSE, TOSEM, EMSE, JSS, IST</div></li>
-          </ul>
-        </div>
+      <div class="cv">
+        <h3>Positions</h3>
+        <dl>
+          <div><dt>Feb 2026 – present</dt><dd><strong>Tenure-Track Researcher (RTT)</strong> Pegaso University, Italy</dd></div>
+          <div><dt>May 2025 – Feb 2026</dt><dd><strong>Postdoctoral Researcher</strong> University of Salerno, Italy. PNRR Fairness ecosystem</dd></div>
+          <div><dt>2024 – 2025</dt><dd><strong>Research Fellow</strong> University of Salerno, Italy. Task Leader (WP5), PRIN PNRR 2022 FRINGE</dd></div>
+          <div><dt>2021 – 2023</dt><dd><strong>Industrial Research Periods</strong> Business Solution, Salerno, Italy. Security analysis of Android apps</dd></div>
+          <div><dt>2020</dt><dd><strong>Research Fellow</strong> University of Salerno, Italy. Internet of Things</dd></div>
+        </dl>
+        <h3>Education</h3>
+        <dl>
+          <div><dt>2021 – 2024</dt><dd><strong>Ph.D. in Computer Science</strong> University of Salerno, Italy. Thesis: How Reusability Mechanisms and Built-in Functions Impact Code Quality Over Time</dd></div>
+          <div><dt>2020</dt><dd><strong>M.Sc. in Computer Science</strong> University of Salerno, Italy. 110/110 magna cum laude</dd></div>
+        </dl>
+        <h3>Visiting periods</h3>
+        <dl>
+          <div><dt>Jun – Aug 2026</dt><dd><strong>University of Saskatchewan</strong> Saskatoon, Canada</dd></div>
+          <div><dt>Apr – Dec 2022</dt><dd><strong>Jheronimus Academy of Data Science (JADS)</strong> 's-Hertogenbosch, the Netherlands</dd></div>
+        </dl>
+        <h3>Awards</h3>
+        <dl>
+          <div><dt>2026</dt><dd><strong>Mitacs Globalink Research Award</strong> University of Saskatchewan, Canada</dd></div>
+          <div><dt>2025</dt><dd><strong>Best Paper Award</strong> 1st International Workshop on Fairness in Software Systems, SANER 2025</dd></div>
+          <div><dt>2023</dt><dd><strong>Best Paper Award</strong> Euromicro SEAA 2023</dd></div>
+        </dl>
+        <h3>Teaching</h3>
+        <dl>
+          <div><dt>2026 – present</dt><dd><strong>Computer Science (B.Sc.), Pegaso University</strong> Web Technologies; Generative AI Lab</dd></div>
+          <div><dt>2026 – present</dt><dd><strong>Other degree programs, Pegaso University</strong> Information Processing Systems and Blockchain; Computer Tools for Sport; Computer and Telematics Skills; Computer Science Proficiency</dd></div>
+        </dl>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Publications Section -->
-  <section id="publications" class="section publications" aria-labelledby="publications-title">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title" id="publications-title">Publications</h2>
-        <p class="section-subtitle">My latest contributions to Software Engineering research</p>
+    <section id="service" class="band" aria-labelledby="service-title">
+      <div class="intro">
+        <h2 id="service-title">Service</h2>
+        <p>Program committees include SANER, MSR, ICSME, EASE, TechDebt, and PROFES. I review for TSE, TOSEM, EMSE, JSS, and IST.</p>
       </div>
-      <div id="publications-list" aria-live="polite">
-        <!-- Publications will be injected here by script.js -->
-      </div>
-    </div>
-  </section>
+      <div id="specials-list" class="service"><p>Loading activities…</p></div>
+    </section>
 
-
-  <!-- Specials Section -->
-  <section id="specials" class="section specials" aria-labelledby="specials-title">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title" id="specials-title">Editorial Activities &amp; Organization</h2>
-        <p class="section-subtitle">Journals, special issues, workshops, and conference tracks</p>
+    <section id="hobbies" class="cube-band" aria-labelledby="hobbies-title">
+      <div>
+        <h2 id="hobbies-title">28 seconds</h2>
+        <p>My personal record on the classic 3×3 Rubik's Cube. Outside of research I love puzzle games, and I post some of my solves on <a href="https://www.instagram.com/broke31sf/" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
+        <button type="button" class="btn btn-dark" id="solve">Solve this one</button>
       </div>
-      <div class="specials-controls" aria-label="Filters">
-        <button class="btn btn-outline" data-filter="all">All</button>
-        <button class="btn btn-outline" data-filter="organizer">Organizer</button>
-        <button class="btn btn-outline" data-filter="editor">Editor</button>
-      </div>
-      <div id="specials-list" class="specials-grid" aria-live="polite"></div>
-    </div>
-  </section>
+      <svg id="cube" viewBox="-160 -8 320 364" role="img" aria-label="A Rubik's Cube"></svg>
+    </section>
+  </main>
 
-  <section id="hobbies" class="section" aria-labelledby="hobbies-title">
-    <div class="container fade-in">
-      <div class="section-header">
-        <h2 id="hobbies-title" class="section-title">
-          <svg class="icon-cube" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2l9 5-9 5-9-5 9-5z" fill="#e63946"/>
-            <path d="M21 7v10l-9 5V12l9-5z" fill="#2a7de1"/>
-            <path d="M3 7v10l9 5V12L3 7z" fill="#2bb673"/>
-          </svg>
-          Hobbies
-        </h2>
-        <p class="section-subtitle">Little things I enjoy outside research</p>
-      </div>
-  
-      <p class="hobbies-text">
-        Outside of research, I love puzzle games — especially the Rubik’s Cube.
-        My personal record is <strong>28 seconds</strong> on the classic 3×3.
-        You can check out some of my solving videos on
-        <a href="https://www.instagram.com/broke31sf/" target="_blank" rel="noopener noreferrer">Instagram</a>.
-      </p>
-    </div>
-  </section>
-
-  <!-- Contact Section
-  <section id="contact" class="section contact" aria-labelledby="contact-title">
-    <div class="container">
-      <div class="contact-content">
-        <div class="contact-info">
-          <h3 id="contact-title">Let's collaborate!</h3>
-          <p>I am always interested in new research collaborations, innovative projects, and networking opportunities with fellow researchers.</p>
-          <div class="contact-links">
-            <a href="mailto:ggiordano@unisa.it" class="contact-link" aria-label="Email me">✉️</a>
-            <a href="https://scholar.google.com" class="contact-link" aria-label="Google Scholar">🎓</a>
-            <a href="https://github.com/giammariagiordano" class="contact-link" aria-label="GitHub">💻</a>
-            <a href="https://linkedin.com" class="contact-link" aria-label="LinkedIn">💼</a>
-          </div>
-        </div>
-        <div class="contact-form">
-          <form id="contact-form" novalidate>
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" required />
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" required />
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Send Message</button>
-            <p id="form-status" class="visually-hidden" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section> -->
-
-  <!-- Add Publication Button -->
-
-  
- 
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 Giammaria Giordano · All rights reserved</p>
-      <div class="footer-socials">
-        <a href="https://scholar.google.com/citations?user=nrk-z3oAAAAJ&hl=it&oi=ao" aria-label="Google Scholar" target="_blank" rel="noopener noreferrer">
-          <img src="assets/social/scholar.png" alt="Google Scholar" class="social-icon">
-        </a>
-        <a href="https://x.com/GiammariaGiord1" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer">
-          <img src="assets/social/twitter.png" alt="X (Twitter)" class="social-icon">
-        </a>
-        <a href="https://www.instagram.com/broke31sf/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
-          <img src="assets/social/ig.png" alt="Instagram" class="social-icon">
-        </a>
-        <a href="https://github.com/giammariagiordano" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-          <img src="assets/social/github.jpg" alt="GitHub" class="social-icon">
-        </a>
-        <a href="https://www.linkedin.com/in/giammaria-giordano/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-          <img src="assets/social/linkedin.png" alt="LinkedIn" class="social-icon">
-        </a>
-      </div>
-    </div>
+  <footer id="contact">
+    <p>Interested in working together? <a id="footer-contact" href="#contact">Write to me</a>.</p>
+    <nav aria-label="Profiles">
+      <a href="https://scholar.google.com/citations?user=nrk-z3oAAAAJ&amp;hl=it&amp;oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      <a href="https://github.com/giammariagiordano" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/giammaria-giordano/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://x.com/GiammariaGiord1" target="_blank" rel="noopener noreferrer">X</a>
+      <a href="https://www.instagram.com/broke31sf/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </nav>
+    <small>© 2026 Giammaria Giordano. All rights reserved.</small>
   </footer>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=2" defer></script>
 </body>
 </html>

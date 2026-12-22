@@ -6,7 +6,8 @@
     "year": "2022",
     "type": "journal",
     "best_paper": false,
-    "pdf": "papers/J1.pdf"
+    "pdf": "papers/J1.pdf",
+    "topic": "other"
   },
   {
     "title": "On the Evolution of Inheritance and Delegation Mechanisms and Their Impact on Code Quality",
@@ -15,7 +16,8 @@
     "year": "2022",
     "type": "conference",
     "best_paper": false,
-    "pdf": "papers/C1.pdf"
+    "pdf": "papers/C1.pdf",
+    "topic": "quality"
   },
   {
     "title": "A Preliminary Conceptualization and Analysis on Automated Static Analysis Tools for Vulnerability Detection in Android Apps",
@@ -24,7 +26,8 @@
     "year": "2022",
     "type": "conference",
     "best_paper": false,
-    "pdf": "papers/C2.pdf"
+    "pdf": "papers/C2.pdf",
+    "topic": "other"
   },
   {
     "title": "QuantuMoonLight: A Low-Code Platform to Experiment with Quantum Machine Learning",
@@ -33,7 +36,8 @@
     "year": "2023",
     "type": "journal",
     "best_paper": false,
-    "pdf": "papers/J2.pdf"
+    "pdf": "papers/J2.pdf",
+    "topic": "other"
   },
   {
     "title": "On the Adoption and Effects of Source Code Reuse on Defect Proneness and Maintenance Effort",
@@ -42,7 +46,8 @@
     "year": "2023",
     "type": "journal",
     "best_paper": false,
-    "pdf": "papers/J3.pdf"
+    "pdf": "papers/J3.pdf",
+    "topic": "quality"
   },
   {
     "title": "Understanding Developer Practices and Code Smells Diffusion in AI-Enabled Software: A Preliminary Study",
@@ -51,7 +56,8 @@
     "year": "2023",
     "type": "conference",
     "best_paper": false,
-    "pdf": "papers/C5.pdf"
+    "pdf": "papers/C5.pdf",
+    "topic": "ml"
   },
   {
     "title": "The Yin and Yang of Software Quality: On the Relationship between Design Patterns and Code Smells",
@@ -60,7 +66,8 @@
     "year": "2023",
     "type": "conference",
     "best_paper": true,
-    "pdf": "papers/C4.pdf"
+    "pdf": "papers/C4.pdf",
+    "topic": "quality"
   },
   {
     "title": "Toward a Search-Based Approach to Support the Design of Security Tests for Malicious Network Traffic",
@@ -69,7 +76,8 @@
     "year": "2024",
     "type": "conference",
     "best_paper": false,
-    "pdf": "papers/C7.pdf"
+    "pdf": "papers/C7.pdf",
+    "topic": "other"
   },
   {
     "title": "Into the ML-Universe: An Improved Classification and Characterization of Machine-Learning Projects",
@@ -78,7 +86,8 @@
     "year": "2025",
     "type": "journal",
     "best_paper": false,
-    "pdf": "papers/J4.pdf"
+    "pdf": "papers/J4.pdf",
+    "topic": "ml"
   },
   {
     "title": "Contextual Fairness-Aware Practices in ML: A Cost-Effective Empirical Evaluation",
@@ -87,7 +96,8 @@
     "year": "2025",
     "type": "conference",
     "best_paper": true,
-    "pdf": "papers/C8.pdf"
+    "pdf": "papers/C8.pdf",
+    "topic": "fairness"
   },
   {
     "title": "When Code Smells Meet ML: On the Lifecycle of ML-specific Code Smells in ML-enabled Systems",
@@ -96,7 +106,8 @@
     "year": "2025",
     "type": "journal",
     "best_paper": false,
-    "pdf": "papers/J5.pdf"
+    "pdf": "papers/J5.pdf",
+    "topic": "ml"
   },
   {
     "title": "An Evidence-Based Study on the Relationship of Software Engineering Practices on Code Smells in Python ML Projects",
@@ -105,7 +116,8 @@
     "year": "2025",
     "type": "conference",
     "best_paper": false,
-    "pdf": "papers/C9.pdf"
+    "pdf": "papers/C9.pdf",
+    "topic": "ml"
   },
   {
     "title": "Fairness on a Budget, Across the Board: A Cost-Effective Evaluation of Fairness-Aware Practices Across Contexts, Tasks, and Sensitive Attributes",
@@ -114,7 +126,8 @@
     "year": "2025",
     "type": "journal",
     "best_paper": false,
-    "pdf": "papers/J6.pdf"
+    "pdf": "papers/J6.pdf",
+    "topic": "fairness"
   },
   {
     "title": "The candle is burning out on its own...: Modeling Fatigue and Empathy Among Chinese Developers",
@@ -123,7 +136,8 @@
     "year": "2025",
     "type": "conference",
     "best_paper": false,
-    "pdf": "papers/C10.pdf"
+    "pdf": "papers/C10.pdf",
+    "topic": "human"
   },
   {
     "title": "Teaching Software Engineering for Artificial Intelligence: An Experience Report",
@@ -132,7 +146,8 @@
     "year": "2025",
     "type": "conference",
     "best_paper": false,
-    "pdf": "papers/C11.pdf"
+    "pdf": "papers/C11.pdf",
+    "topic": "other"
   },
   {
     "title": "Fair and Square? Evaluating Fairness of LLM-Generated Synthetic Datasets",
@@ -141,7 +156,8 @@
     "year": "2025",
     "type": "journal",
     "best_paper": false,
-    "pdf": "papers/J7.pdf"
+    "pdf": "papers/J7.pdf",
+    "topic": "fairness"
   },
   {
     "title": "Fairness Set and Forgotten: Mining Fairness Toolkit Usage in Open-Source Machine Learning Projects",
@@ -150,7 +166,8 @@
     "year": "2025",
     "type": "journal",
     "best_paper": false,
-    "pdf": "papers/J8.pdf"
+    "pdf": "papers/J8.pdf",
+    "topic": "fairness"
   },
   {
     "title": "Pythonic vs Refactorable Pythonic: On the Relationship between Pythonic Idioms and Code Quality in Machine Learning Projects",
@@ -159,7 +176,8 @@
     "year": "2026",
     "type": "journal",
     "best_paper": false,
-    "pdf": "papers/J9.pdf"
+    "pdf": "papers/J9.pdf",
+    "topic": "ml"
   },
   {
     "title": "Déjà Vu: A Replication Study on Code Smells and Faults in JavaScript Projects",
@@ -168,7 +186,8 @@
     "year": "2026",
     "type": "conference",
     "best_paper": false,
-    "pdf": "papers/C12.pdf"
+    "pdf": "papers/C12.pdf",
+    "topic": "quality"
   },
   {
     "title": "Neuro-Symbolic AI in Software Engineering: An Evidence-Based State-of-the-Art Analysis",
@@ -177,7 +196,8 @@
     "year": "2026",
     "type": "conference",
     "best_paper": false,
-    "pdf": "papers/C13.pdf"
+    "pdf": "papers/C13.pdf",
+    "topic": "other"
   },
   {
     "title": "‘‘I Quit!’’: Understanding Practitioner Abrupt Disengagement through Socio-Technical Factors in Open Source Software",
@@ -186,7 +206,8 @@
     "year": "2026",
     "type": "conference",
     "best_paper": false,
-    "pdf": "papers/C14.pdf"
+    "pdf": "papers/C14.pdf",
+    "topic": "human"
   },
   {
     "title": "CodeSmind: Static Analysis and LLM-assisted Reasoning for ML-specific Code Smells Assessment",
@@ -195,7 +216,8 @@
     "year": "2027",
     "type": "conference",
     "best_paper": false,
-    "pdf": "papers/C15.pdf"
+    "pdf": "papers/C15.pdf",
+    "topic": "ml"
   },
   {
     "title": "Developers Do Not Burn Out in a Week: Conceptualizing and Detecting Strain Debt",
@@ -204,7 +226,8 @@
     "year": "2027",
     "type": "conference",
     "best_paper": false,
-    "pdf": "papers/C16.pdf"
+    "pdf": "papers/C16.pdf",
+    "topic": "human"
   },
   {
     "title": "Are We Architecting What Quantum Practitioners Need? On the Architectural Knowledge Gap in Hybrid Quantum-Classical Systems",
@@ -214,7 +237,8 @@
     "type": "conference",
     "best_paper": false,
     "code": "C17",
-    "pdf": "papers/C17.pdf"
+    "pdf": "papers/C17.pdf",
+    "topic": "other"
   },
   {
     "title": "Data Preparation for Fairness-Performance Trade-Offs: A Practitioner-Friendly Alternative?",
@@ -224,7 +248,8 @@
     "type": "journal",
     "best_paper": false,
     "code": "J10",
-    "pdf": "papers/J10.pdf"
+    "pdf": "papers/J10.pdf",
+    "topic": "fairness"
   },
   {
     "title": "Detecting Semantic Data Smells with BERT: A Transformer-Based Approach to Data Quality",
@@ -234,7 +259,8 @@
     "type": "conference",
     "best_paper": false,
     "code": "C6",
-    "pdf": "papers/C18.pdf"
+    "pdf": "papers/C18.pdf",
+    "topic": "ml"
   },
   {
     "title": "How May Deep Learning Testing Inform Model Generalizability? The Case of Image Classification",
@@ -243,6 +269,7 @@
     "year": "2023",
     "type": "conference",
     "best_paper": false,
-    "pdf": "papers/C3.pdf"
+    "pdf": "papers/C3.pdf",
+    "topic": "ml"
   }
 ]
